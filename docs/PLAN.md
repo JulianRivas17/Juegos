@@ -207,4 +207,4 @@ Replay viewer and a review of the shared contract against a chosen second game. 
 
 ## Execution
 
-Opus prepares each phase brief, Sonnet implements it, and Haiku handles searches, as defined in [CLAUDE.md](../CLAUDE.md). Phases run in order; Phase 3 art direction may overlap with Phase 2 because the edited files are separate.
+Opus prepares and implements each phase brief, and Haiku handles searches, as defined in [CLAUDE.md](../CLAUDE.md). Phases run in order; Phase 3 art direction may overlap with Phase 2 because the edited files are separate.

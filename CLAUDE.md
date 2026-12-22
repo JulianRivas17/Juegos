@@ -4,12 +4,12 @@ Private, non-commercial online platform for playing board games with friends. Th
 
 ## Model Assignments
 
-These rules apply to all work in this repository, including generic (non-SDD) delegation. Always pass `model` explicitly when delegating.
+These rules apply to all work in this repository, including generic (non-SDD) delegation. Always pass `model` explicitly when delegating, except to `implementer`: its definition pins the exact version, and passing `model` would override it.
 
 | Work | Model | How |
 |---|---|---|
 | Planning: requirements, architecture, design, task breakdown | `opus` | Main session when it runs on Opus; otherwise the `Plan` agent with `model: opus` |
-| Writing code: features, fixes, refactors, tests, configuration | `sonnet` | `general-purpose` agent, or `sdd-apply` within SDD, with `model: sonnet` |
+| Writing code: features, fixes, refactors, tests, configuration | `claude-opus-5-5` | `implementer` agent, defined in `.claude/agents/implementer.md` |
 | Searching: locating files, symbols and usages | `haiku` | `Explore` agent with `model: haiku` |
 
 - For SDD, `sdd-tasks` counts as planning and uses `opus`. Phases not covered above keep their global model.
