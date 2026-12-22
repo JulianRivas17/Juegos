@@ -1,5 +1,6 @@
 export { ENGINE_VERSION, hexGame } from "./definition.js";
 export { ERROR_MESSAGES, type ErrorCode } from "./errors.js";
+export { longestRoadPath } from "./longest-road.js";
 export * from "./constants.js";
 export {
   EDGE_IDS,

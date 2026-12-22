@@ -7,6 +7,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./board": {
+      "types": "./dist/board-view.d.ts",
+      "default": "./dist/board-view.js"
     }
   },
   "files": [
