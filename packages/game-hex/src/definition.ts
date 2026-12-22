@@ -11,11 +11,15 @@ import {
 } from "./constants.js";
 import type { Draft } from "./context.js";
 import { HEX_IDS, type HexId } from "./geometry.js";
+import { allowsStale, autoAction, gameResult, waitingOn } from "./flow.js";
 import { legalActionsFor } from "./legal.js";
 import { emptyCounts } from "./resources.js";
 import { placeBeginnerPieces } from "./rules/setup.js";
 import type { HexAction, HexEvent, HexOptions, HexState, VisibleHexEvent } from "./types.js";
 import { eventFor, viewFor, type HexView } from "./views.js";
+
+/** Raise when a change would make stored matches behave differently. */
+export const ENGINE_VERSION = "1";
 
 const BOARD_LAYOUTS: readonly unknown[] = ["beginner", "standard", "random"];
 
@@ -98,4 +102,8 @@ export const hexGame: GameDefinition<
   viewFor,
   eventFor,
   legalActions: legalActionsFor,
+  waitingOn,
+  autoAction,
+  allowsStale,
+  result: gameResult,
 };

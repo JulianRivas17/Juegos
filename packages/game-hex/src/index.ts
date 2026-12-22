@@ -1,4 +1,4 @@
-export { hexGame } from "./definition.js";
+export { ENGINE_VERSION, hexGame } from "./definition.js";
 export { ERROR_MESSAGES, type ErrorCode } from "./errors.js";
 export * from "./constants.js";
 export {
