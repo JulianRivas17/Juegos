@@ -14,11 +14,12 @@ pnpm install --frozen-lockfile
 pnpm check       # lint, typecheck, test and build
 pnpm lint
 pnpm typecheck
-pnpm test
+pnpm test        # includes a small sample of simulated games
+pnpm test:sim    # 10,000 simulated games
 pnpm build
 ```
 
 ## Packages
 
-- `@bgp/game-core`: contract shared by all games and the seeded random generator.
+- `@bgp/game-core`: contract shared by all games and the seeded random generator. The server must seed each match with 32 bytes from a secure random source.
 - `@bgp/game-hex`: rules engine of the first game.
