@@ -1,0 +1,101 @@
+{
+  "dice": {
+    "seconds": 0.75,
+    "bytes": 33120,
+    "peakDb": -1,
+    "rmsDb": -24.71,
+    "clipped": 0,
+    "centroid": 3091,
+    "above8k": 0.058
+  },
+  "card": {
+    "seconds": 0.32,
+    "bytes": 14156,
+    "peakDb": -6.69,
+    "rmsDb": -20,
+    "clipped": 0,
+    "centroid": 4985,
+    "above8k": 0.21
+  },
+  "wood": {
+    "seconds": 0.3,
+    "bytes": 13274,
+    "peakDb": -1,
+    "rmsDb": -21.73,
+    "clipped": 0,
+    "centroid": 646,
+    "above8k": 0.014
+  },
+  "city": {
+    "seconds": 0.55,
+    "bytes": 24300,
+    "peakDb": -1,
+    "rmsDb": -21.55,
+    "clipped": 0,
+    "centroid": 675,
+    "above8k": 0.015
+  },
+  "robber": {
+    "seconds": 0.9,
+    "bytes": 39734,
+    "peakDb": -1,
+    "rmsDb": -20.03,
+    "clipped": 0,
+    "centroid": 352,
+    "above8k": 0.008
+  },
+  "coins": {
+    "seconds": 0.7,
+    "bytes": 30914,
+    "peakDb": -1,
+    "rmsDb": -22.19,
+    "clipped": 0,
+    "centroid": 4579,
+    "above8k": 0.224
+  },
+  "turn": {
+    "seconds": 1,
+    "bytes": 44144,
+    "peakDb": -6.98,
+    "rmsDb": -20,
+    "clipped": 0,
+    "centroid": 1201,
+    "above8k": 0
+  },
+  "award": {
+    "seconds": 1.4,
+    "bytes": 61784,
+    "peakDb": -6.57,
+    "rmsDb": -20,
+    "clipped": 0,
+    "centroid": 929,
+    "above8k": 0
+  },
+  "victory": {
+    "seconds": 2.2,
+    "bytes": 97064,
+    "peakDb": -4.64,
+    "rmsDb": -20,
+    "clipped": 0,
+    "centroid": 1054,
+    "above8k": 0
+  },
+  "error": {
+    "seconds": 0.38,
+    "bytes": 16802,
+    "peakDb": -14.18,
+    "rmsDb": -20,
+    "clipped": 0,
+    "centroid": 368,
+    "above8k": 0
+  },
+  "sea": {
+    "seconds": 7.5,
+    "bytes": 82731,
+    "peakDb": -20.93,
+    "rmsDb": -30,
+    "clipped": 0,
+    "centroid": 275,
+    "above8k": 0
+  }
+}

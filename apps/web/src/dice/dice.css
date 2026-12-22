@@ -1,0 +1,137 @@
+/* Dice -------------------------------------------------------------------- */
+
+.dice-tray {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-6);
+  height: 128px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-md);
+  background: radial-gradient(130% 130% at 25% 10%, #2f7158, #153b2d 75%);
+  border: 6px solid var(--color-walnut-500);
+  box-shadow:
+    inset 6px 8px 14px rgb(0 0 0 / 45%),
+    var(--shadow-1);
+}
+
+.die {
+  --size: 62px;
+  --half: 31px;
+  position: relative;
+  display: block;
+  width: var(--size);
+  height: var(--size);
+}
+
+.die-hop,
+.die-view,
+.die-cube {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+}
+
+.die-hop {
+  perspective: 500px;
+}
+
+.die-view {
+  transform: rotateX(-52deg) rotateY(-20deg);
+}
+
+.die-shadow {
+  position: absolute;
+  left: 14px;
+  bottom: -16px;
+  width: 68px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 80%), transparent);
+  opacity: 0.55;
+}
+
+.die-face,
+.die-core {
+  position: absolute;
+  display: block;
+  backface-visibility: hidden;
+}
+
+.die-face {
+  inset: 0;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  place-items: center;
+  padding: 7px;
+  border-radius: 13px;
+  background: radial-gradient(circle at 30% 25%, #fffdf4, #f3e6c4 62%, #ddc995);
+  box-shadow:
+    inset 2px 2px 3px #fff,
+    inset -3px -3px 6px rgb(120 90 40 / 45%);
+}
+
+.die-face-1 {
+  transform: translateZ(var(--half));
+}
+
+.die-face-6 {
+  transform: rotateY(180deg) translateZ(var(--half));
+}
+
+.die-face-2 {
+  transform: rotateY(90deg) translateZ(var(--half));
+}
+
+.die-face-5 {
+  transform: rotateY(-90deg) translateZ(var(--half));
+}
+
+.die-face-3 {
+  transform: rotateX(90deg) translateZ(var(--half));
+}
+
+.die-face-4 {
+  transform: rotateX(-90deg) translateZ(var(--half));
+}
+
+.die-core {
+  inset: 3px;
+  background: #dcc998;
+  border-radius: 6px;
+  backface-visibility: visible;
+}
+
+.die-core-y {
+  transform: rotateY(90deg);
+}
+
+.die-core-x {
+  transform: rotateX(90deg);
+}
+
+.pip {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #33210f;
+  box-shadow:
+    inset 2px 2px 3px #000,
+    0 1px 0 #fff;
+}
+
+.die-face-1 .pip {
+  width: 16px;
+  height: 16px;
+  background: #9c1c18;
+}
+
+.die-shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #4a2a08;
+  pointer-events: none;
+  transition: opacity 1s;
+}

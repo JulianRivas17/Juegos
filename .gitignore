@@ -8,3 +8,6 @@ coverage/
 .env.*
 !.env.example
 .data/
+.studio/
+test-results/
+playwright-report/

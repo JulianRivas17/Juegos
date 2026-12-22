@@ -5,3 +5,15 @@ packages:
 # esbuild ships its binary as an optional dependency, so its install script is not needed.
 allowBuilds:
   esbuild: false
+
+# pnpm refuses packages published less than a day ago. @vitejs/plugin-react 6.4.0 was published
+# on 2026-12-22 at 10:20 UTC, so without this entry install fails until 2026-12-23 10:20 UTC.
+# Remove the entry after that date (checked: `pnpm install --frozen-lockfile` fails without it).
+minimumReleaseAgeExclude:
+  - "@vitejs/plugin-react@6.4.0"
+
+# drizzle-kit loads its config through @esbuild-kit, which pins esbuild 0.18 (GHSA-67mh-4wv8-2f99,
+# a dev-server issue that does not affect this use). Raise only that dependency; `db:generate`
+# was checked to produce the same result with it.
+overrides:
+  "@esbuild-kit/core-utils>esbuild": "0.28.2"

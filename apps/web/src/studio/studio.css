@@ -1,0 +1,374 @@
+/* Studio layout only. Components carry their own styles. */
+
+.studio {
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4) var(--space-6);
+}
+
+.studio-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-4);
+}
+
+.studio-brand {
+  margin-right: auto;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-brass-light);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.studio-header h1 {
+  margin: 0;
+  color: var(--color-parchment);
+  font-size: var(--text-xl);
+  text-shadow: 2px 3px 0 rgb(20 8 2 / 60%);
+}
+
+.studio-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  list-style: none;
+  background: rgb(0 0 0 / 28%);
+}
+
+.studio-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-parchment);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.studio-nav a:hover {
+  background: rgb(255 240 200 / 10%);
+}
+
+.studio-nav a[aria-current="page"] {
+  color: var(--color-ink);
+  background: linear-gradient(160deg, var(--color-brass-light), var(--color-brass));
+}
+
+.language {
+  display: flex;
+  gap: 2px;
+}
+
+.language button {
+  min-width: 44px;
+  min-height: 40px;
+  border: 1px solid var(--color-brass-dark);
+  border-radius: var(--radius-sm);
+  color: var(--color-parchment);
+  font-weight: 800;
+  background: rgb(20 9 2 / 40%);
+  cursor: pointer;
+}
+
+.language button[aria-pressed="true"] {
+  color: var(--color-ink);
+  background: var(--color-brass);
+}
+
+.section-stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.section-intro,
+.status-detail,
+.demo-note,
+.tile-row-label {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.sub-title {
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--color-brass-light);
+  font-size: var(--text-md);
+}
+
+/* Board section ------------------------------------------------------------- */
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.table-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.table-board {
+  position: sticky;
+  top: var(--space-3);
+  display: grid;
+  justify-items: center;
+}
+
+/* The whole island fits the screen height beside the rail, below the studio header. */
+.table-board .board {
+  max-width: calc((100vh - 7.5rem) * 1.14);
+}
+
+.table-rail {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.status {
+  margin: 0 0 var(--space-3);
+  font-weight: 700;
+}
+
+.controls,
+.confirm-bar,
+.toggles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.controls .btn-primary {
+  grid-column: 1 / -1;
+}
+
+.toggles {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.plates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-2);
+}
+
+@media (min-width: 1600px) {
+  .table-layout {
+    grid-template-columns: minmax(0, 1fr) 440px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .table-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .table-board {
+    position: static;
+  }
+}
+
+@media (max-width: 700px) {
+  .studio {
+    padding: var(--space-2) var(--space-2) var(--space-5);
+  }
+
+  .studio-nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .studio-nav ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .studio-nav a {
+    white-space: nowrap;
+  }
+}
+
+/* Terrain, pieces, cards ------------------------------------------------------ */
+
+.tile-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.tile-sample {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.tile-sample-art {
+  position: relative;
+  width: 220px;
+  aspect-ratio: 224 / 236;
+}
+
+.tile-sample-phone .tile-sample-art {
+  width: 74px;
+}
+
+.tile-sample-art > svg,
+.tile-sample-ambient {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The ambient layer is drawn in a 200-unit box centered in the 224 by 236 sample. */
+.tile-sample-ambient {
+  inset: 5.36% 5.36% 10.17%;
+  width: auto;
+  height: auto;
+}
+
+.tile-sample figcaption {
+  margin-top: var(--space-1);
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  background: radial-gradient(130% 130% at 25% 10%, #c9b17c, #a5854f 80%);
+  box-shadow: inset 5px 6px 12px rgb(0 0 0 / 35%);
+}
+
+.shelf-set {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.shelf-set svg {
+  width: 100%;
+  height: 90px;
+  overflow: visible;
+}
+
+.shelf-robber {
+  grid-column: 1 / -1;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 170px), 1fr));
+  gap: var(--space-4);
+}
+
+.card-grid-compact {
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: var(--space-3);
+}
+
+.costs-wrap {
+  max-width: 360px;
+}
+
+.hands {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-4);
+}
+
+.hand-demo {
+  min-width: 0;
+}
+
+/* Components ----------------------------------------------------------------- */
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.demo-column {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.plates + .demo-row {
+  margin-top: var(--space-4);
+}
+
+.chat-demo {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 420px;
+}
+
+.dialog-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 100px);
+  gap: var(--space-3);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th,
+.data-table td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid rgb(240 212 138 / 15%);
+  text-align: right;
+}
+
+.data-table th[scope="row"],
+.data-table th:first-child {
+  text-align: left;
+}
+
+/* Grid items may shrink below their content; wide tables scroll inside their panel. */
+.section-stack > *,
+.table-rail > * {
+  min-width: 0;
+}
+
+/* The largest hand demo gets the whole row, as it would at the table. */
+.hand-demo:last-child {
+  grid-column: 1 / -1;
+}

@@ -4,3 +4,6 @@ dist/
 .turbo/
 pnpm-lock.yaml
 apps/server/drizzle/
+.studio/
+test-results/
+playwright-report/
