@@ -15,7 +15,7 @@ export default defineConfig(
   tseslint.configs.strict,
   {
     // Tests index fixtures of known shape; an assertion failure there is just a failing test.
-    files: ["packages/*/{test,sim}/**/*.ts"],
+    files: ["packages/*/{test,sim}/**/*.ts", "apps/*/test/**/*.ts"],
     rules: {
       "@typescript-eslint/no-non-null-assertion": "off",
       "@typescript-eslint/no-dynamic-delete": "off",

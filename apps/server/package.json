@@ -1,0 +1,35 @@
+{
+  "name": "@bgp/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "dev": "turbo run build --filter=@bgp/server^... && tsx watch --env-file-if-exists=.env src/main.ts",
+    "start": "node --env-file-if-exists=.env dist/start.js",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@bgp/game-core": "workspace:*",
+    "@bgp/game-hex": "workspace:*",
+    "@bgp/protocol": "workspace:*",
+    "@electric-sql/pglite": "0.6.4",
+    "@fastify/cookie": "11.1.6",
+    "@fastify/helmet": "13.2.1",
+    "@fastify/rate-limit": "11.3.1",
+    "drizzle-orm": "0.45.4",
+    "fastify": "5.12.10",
+    "pg": "8.23.1",
+    "socket.io": "4.8.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11",
+    "socket.io-client": "4.8.4",
+    "tsx": "4.23.16"
+  }
+}
