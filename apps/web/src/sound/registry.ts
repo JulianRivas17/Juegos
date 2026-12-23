@@ -14,7 +14,7 @@ import turn from "./assets/turn.wav?url";
 import victory from "./assets/victory.wav?url";
 import wood from "./assets/wood.wav?url";
 
-export const SOUND_CATEGORIES = ["effects", "interface", "ambience"] as const;
+export const SOUND_CATEGORIES = ["effects", "interface", "ambience", "music"] as const;
 export type SoundCategory = (typeof SOUND_CATEGORIES)[number];
 
 export interface SoundSpec {

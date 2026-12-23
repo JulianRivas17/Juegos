@@ -17,8 +17,9 @@ export const STORAGE_KEY = "bgp.sound.v1";
 
 export const DEFAULT_SETTINGS: SoundSettings = {
   muted: false,
-  volume: { effects: 0.8, interface: 0.7, ambience: 0.5 },
-  enabled: { effects: true, interface: true, ambience: false },
+  // Music is on but low: every effect stays clearly above it.
+  volume: { effects: 0.8, interface: 0.7, ambience: 0.5, music: 0.35 },
+  enabled: { effects: true, interface: true, ambience: false, music: true },
 };
 
 const clamp = (value: unknown, fallback: number) =>
@@ -26,9 +27,13 @@ const clamp = (value: unknown, fallback: number) =>
 
 /** Reads stored settings, repairing anything missing or malformed. */
 export function parseSettings(raw: string | null): SoundSettings {
-  let stored: Partial<SoundSettings>;
+  let stored: Partial<SoundSettings> = {};
   try {
-    stored = raw ? (JSON.parse(raw) as Partial<SoundSettings>) : {};
+    const parsed: unknown = raw ? JSON.parse(raw) : null;
+    // Only a plain object can hold settings; "null", numbers, strings and arrays count as empty.
+    if (typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)) {
+      stored = parsed as Partial<SoundSettings>;
+    }
   } catch {
     stored = {};
   }
@@ -137,6 +142,26 @@ function save() {
   }
 }
 
+/** Settings changes, for players outside this module (the music). */
+export function subscribeSoundSettings(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/** The music level the settings allow, 0 when muted or switched off. */
+export function musicGain(current: SoundSettings = settings): number {
+  return current.muted || !current.enabled.music ? 0 : current.volume.music;
+}
+
+/** Sounds the music makes room for. */
+const DUCKING: ReadonlySet<SoundId> = new Set(["dice", "robber", "award", "victory"]);
+let duck: (() => void) | null = null;
+
+/** The music registers how to dip itself; this module never loads the music on its own. */
+export function setMusicDuck(handler: (() => void) | null): void {
+  duck = handler;
+}
+
 export function getSoundSettings(): SoundSettings {
   return settings;
 }
@@ -158,6 +183,7 @@ export async function playSound(id: SoundId): Promise<void> {
   // The settings may have changed while the file loaded.
   const gain = gainFor(id, settings);
   if (!howl || gain === 0) return;
+  if (DUCKING.has(id)) duck?.();
   howl.volume(gain);
   if (isLoop(id)) {
     if (looping.has(id)) return;

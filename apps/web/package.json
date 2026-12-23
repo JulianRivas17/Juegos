@@ -9,7 +9,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "check:dist": "node scripts/check-dist.mjs"
+    "check:dist": "node scripts/check-dist.mjs",
+    "music:measure": "node scripts/measure-music.mjs"
   },
   "dependencies": {
     "@bgp/game-core": "workspace:*",

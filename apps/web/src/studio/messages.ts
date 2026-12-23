@@ -123,6 +123,18 @@ const en = {
   "sound.rms": "RMS (dBFS)",
   "sound.clipped": "Clipped",
   "sound.centroid": "Centroid (Hz)",
+  "music.title": "Music",
+  "music.intro":
+    "Synthesized in the browser from an original score. Measured, not yet heard: it needs human listening.",
+  "music.play": "Play",
+  "music.stop": "Stop",
+  "music.next": "Next piece",
+  "music.choose": "Piece",
+  "music.shuffle": "Shuffle",
+  "music.now": "Now playing: {piece}",
+  "music.idle": "Not playing.",
+  "music.unavailable": "This browser has no Web Audio, so there is no music.",
+  "music.effects": "Try effects over the music",
 } as const;
 
 export type StudioKey = keyof typeof en;
@@ -246,6 +258,18 @@ const es: Record<StudioKey, string> = {
   "sound.rms": "RMS (dBFS)",
   "sound.clipped": "Saturadas",
   "sound.centroid": "Centroide (Hz)",
+  "music.title": "Música",
+  "music.intro":
+    "Sintetizada en el navegador a partir de una partitura original. Medida, pero no escuchada: necesita oído humano.",
+  "music.play": "Reproducir",
+  "music.stop": "Detener",
+  "music.next": "Siguiente pieza",
+  "music.choose": "Pieza",
+  "music.shuffle": "Aleatorio",
+  "music.now": "Suena: {piece}",
+  "music.idle": "Sin música.",
+  "music.unavailable": "Este navegador no tiene Web Audio, así que no hay música.",
+  "music.effects": "Probar efectos sobre la música",
 };
 
 export const STUDIO_MESSAGES: Record<Locale, Record<StudioKey, string>> = { en, es };

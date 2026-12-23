@@ -130,6 +130,12 @@ const en = {
   "sound.category.effects": "Table sounds",
   "sound.category.interface": "Interface",
   "sound.category.ambience": "Sea ambience",
+  "sound.category.music": "Music",
+  "music.piece.lantern": "Harbor Lantern",
+  "music.piece.tide": "Low Tide Air",
+  "music.piece.night": "Night Watch",
+  "music.failed": "The music could not be prepared.",
+  "music.retry": "Try again",
   "sound.volume": "{name} volume",
 } as const;
 
@@ -260,6 +266,12 @@ const es: Record<MessageKey, string> = {
   "sound.category.effects": "Sonidos de la mesa",
   "sound.category.interface": "Interfaz",
   "sound.category.ambience": "Ambiente de mar",
+  "sound.category.music": "Música",
+  "music.piece.lantern": "Farol del puerto",
+  "music.piece.tide": "Aire de marea baja",
+  "music.piece.night": "Guardia nocturna",
+  "music.failed": "No se pudo preparar la música.",
+  "music.retry": "Reintentar",
   "sound.volume": "Volumen de {name}",
 };
 

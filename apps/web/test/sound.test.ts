@@ -117,6 +117,16 @@ describe("sound player", () => {
     expect(fake.state.created.filter((h) => h.plays > 0)).toHaveLength(1);
   });
 
+  it("dips the music under important sounds only", async () => {
+    const player = await load();
+    const duck = vi.fn();
+    player.setMusicDuck(duck);
+    await player.playSound("card");
+    expect(duck).not.toHaveBeenCalled();
+    for (const id of ["dice", "robber", "award", "victory"] as const) await player.playSound(id);
+    expect(duck).toHaveBeenCalledTimes(4);
+  });
+
   it("retries a sound whose file failed to load", async () => {
     const player = await load();
     fake.state.failLoad = true;

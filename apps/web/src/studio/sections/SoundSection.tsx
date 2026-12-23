@@ -1,10 +1,21 @@
 /** The sound registry: settings, a play button for each sound and its measured levels. */
 import { useMessages } from "../../i18n/useMessages.js";
+import { useState } from "react";
+
+import {
+  PIECE_IDS,
+  retryMusic,
+  skipMusic,
+  startMusic,
+  stopMusic,
+  useMusic,
+  type PieceId,
+} from "../../sound/music.js";
 import { playSound } from "../../sound/player.js";
-import { SOUND_IDS } from "../../sound/registry.js";
+import { SOUND_IDS, type SoundId } from "../../sound/registry.js";
 import { SoundSettings } from "../../sound/SoundSettings.js";
 import report from "../../sound/assets/report.json";
-import { Button } from "../../ui/controls.js";
+import { Button, Select } from "../../ui/controls.js";
 import { Panel } from "../../ui/layout.js";
 import { useStudioMessages } from "../messages.js";
 
@@ -18,6 +29,67 @@ type Row = {
 };
 const LEVELS = report as Record<string, Row>;
 
+const OVER_MUSIC: readonly SoundId[] = ["dice", "robber", "award", "victory", "card", "wood"];
+
+function MusicPanel() {
+  const t = useMessages();
+  const ts = useStudioMessages();
+  const music = useMusic();
+  const [choice, setChoice] = useState<PieceId | "shuffle">("shuffle");
+  const piece = choice === "shuffle" ? undefined : choice;
+  return (
+    <Panel title={ts("music.title")}>
+      <p className="section-intro">{ts("music.intro")}</p>
+      {!music.available && <p className="field-error">{ts("music.unavailable")}</p>}
+      {music.failed && (
+        <div className="demo-row" role="alert">
+          <span className="field-error">{t("music.failed")}</span>
+          <Button size="sm" onClick={retryMusic}>
+            {t("music.retry")}
+          </Button>
+        </div>
+      )}
+      <div className="demo-grid">
+        <Select
+          label={ts("music.choose")}
+          value={choice}
+          options={[
+            { value: "shuffle", label: ts("music.shuffle") },
+            ...PIECE_IDS.map((id) => ({ value: id, label: t(`music.piece.${id}`) })),
+          ]}
+          onChange={(event) => {
+            const next = event.target.value as PieceId | "shuffle";
+            setChoice(next);
+            if (music.playing) skipMusic(next === "shuffle" ? undefined : next);
+          }}
+        />
+      </div>
+      <div className="demo-row">
+        <Button variant="primary" onClick={() => startMusic(piece)} disabled={music.playing}>
+          {ts("music.play")}
+        </Button>
+        <Button onClick={stopMusic} disabled={!music.playing}>
+          {ts("music.stop")}
+        </Button>
+        <Button onClick={() => skipMusic()}>{ts("music.next")}</Button>
+        <span className="demo-note" role="status">
+          {music.playing && music.piece
+            ? ts("music.now", { piece: t(`music.piece.${music.piece}`) })
+            : ts("music.idle")}
+        </span>
+      </div>
+      <p className="tile-row-label">{ts("music.effects")}</p>
+      <div className="demo-row">
+        {OVER_MUSIC.map((id) => (
+          <Button key={id} size="sm" onClick={() => void playSound(id)}>
+            {id}
+          </Button>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
 export function SoundSection() {
   const t = useMessages();
   const ts = useStudioMessages();
@@ -27,6 +99,7 @@ export function SoundSection() {
         <p className="section-intro">{ts("sound.intro")}</p>
         <SoundSettings />
       </Panel>
+      <MusicPanel />
       <Panel title={ts("sound.table")}>
         <div className="table-scroll">
           <table className="data-table">
